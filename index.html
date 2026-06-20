@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auto Servicios El Rubio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#FFD000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="El Rubio">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="app">
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="logo">
+    <div class="logo-row">
+      <div class="logo-mark">ERP</div>
+      <div>
+        <div class="logo-name">El Rubio Pilier</div>
+        <div class="logo-sub">Sistema de gestion</div>
+      </div>
+    </div>
+  </div>
+  <div class="nav">
+    <div class="nav-section">Principal</div>
+    <div class="nav-item active" data-page="resumen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Resumen
+    </div>
+    <div class="nav-item" data-page="caja">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20M7 15h.01M11 15h2"/></svg>
+      Caja del dia
+    </div>
+    <div class="nav-section">Inventarios</div>
+    <div class="nav-item" data-page="gomeria">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+      Gomeria
+    </div>
+    <div class="nav-item" data-page="repuestos">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+      Repuestos
+    </div>
+    <div class="nav-section">Operaciones</div>
+    <div class="nav-item" data-page="taller">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+      Taller <span class="badge" id="badge-taller">0</span>
+    </div>
+    <div class="nav-item" data-page="grua">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v9a2 2 0 01-2 2h-3"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+      Grua <span class="badge" id="badge-grua">0</span>
+    </div>
+    <div class="nav-section">Admin</div>
+    <div class="nav-item" data-page="clientes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+      Clientes
+    </div>
+    <div class="nav-item" data-page="reportes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      Reportes
+    </div>
+  </div>
+  <div class="nav-footer">v3.0 &middot; <span>El Rubio Pilier</span></div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <button class="menu-btn" id="btn-menu" aria-label="Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div>
+        <div class="topbar-title" id="topbar-title">Resumen</div>
+        <div class="topbar-date" id="topbar-date"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- RESUMEN -->
+    <div class="page active" id="page-resumen">
+      <div class="metrics" id="metrics-resumen"></div>
+      <div class="grid2">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+              Caja de hoy
+            </div>
+            <button class="btn btn-sm" data-goto="caja">Ver &rarr;</button>
+          </div>
+          <div id="resumen-caja-list"></div>
+          <div class="total-bar">
+            <span class="total-bar-label">Total registrado hoy</span>
+            <span class="total-bar-value" id="resumen-total-dia">RD$0</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+              Pendientes del taller
+            </div>
+            <button class="btn btn-sm" data-goto="taller">Ver &rarr;</button>
+          </div>
+          <div id="resumen-pendientes-list"></div>
+          <div class="total-bar">
+            <span class="total-bar-label">Total sin cobrar</span>
+            <span class="total-bar-value" style="color:var(--red);" id="resumen-total-pendiente">RD$0</span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            Alertas de inventario
+          </div>
+        </div>
+        <div id="resumen-alertas"></div>
+      </div>
+    </div>
+
+    <!-- CAJA -->
+    <div class="page" id="page-caja">
+      <div class="metrics" id="metrics-caja"></div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Movimientos de hoy</div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <select class="form-select" id="caja-filtro-pago" style="width:auto;font-size:12px;">
+              <option value="">Todos</option>
+              <option value="efectivo">Efectivo</option>
+              <option value="transferencia">Transferencia</option>
+              <option value="mixto">Mixto</option>
+            </select>
+            <button class="btn btn-primary" id="btn-registrar-cobro">+ Registrar cobro</button>
+          </div>
+        </div>
+        <div id="caja-list"></div>
+        <div class="total-bar" style="margin-top:14px;">
+          <div>
+            <div class="total-bar-label">Total del dia</div>
+            <div style="font-size:11px;color:var(--text3);margin-top:2px;" id="caja-desglose"></div>
+          </div>
+          <span class="total-bar-value" id="caja-total">RD$0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- GOMERIA -->
+    <div class="page" id="page-gomeria">
+      <div class="tab-bar">
+        <div class="tab-bar-left">
+          <button class="tab-btn active" data-gtab="goma-gomas">Gomas</button>
+          <button class="tab-btn" data-gtab="goma-aros">Aros</button>
+          <button class="tab-btn" data-gtab="goma-servicios">Servicios</button>
+        </div>
+      </div>
+      <div id="tab-goma-gomas">
+        <div class="search-bar">
+          <input class="search-input" id="buscar-gomas" placeholder="Buscar por medida (ej. 195/65R15)...">
+          <button class="btn btn-primary" id="btn-nueva-goma">+ Goma</button>
+        </div>
+        <div class="card" style="padding:0;overflow:hidden;overflow-x:auto;">
+          <table class="tbl"><thead><tr>
+            <th>Medida</th><th>Marca</th><th>Stock</th><th>Precio venta</th><th>Min.</th><th>Notas</th><th></th>
+          </tr></thead><tbody id="tbody-gomas"></tbody></table>
+        </div>
+      </div>
+      <div id="tab-goma-aros" style="display:none;">
+        <div class="search-bar">
+          <input class="search-input" id="buscar-aros" placeholder="Buscar por medida...">
+          <button class="btn btn-primary" id="btn-nuevo-aro">+ Aro</button>
+        </div>
+        <div class="card" style="padding:0;overflow:hidden;overflow-x:auto;">
+          <table class="tbl"><thead><tr>
+            <th>Medida</th><th>Origen</th><th>Cantidad</th><th>Precio venta</th><th>Notas</th><th></th>
+          </tr></thead><tbody id="tbody-aros"></tbody></table>
+        </div>
+      </div>
+      <div id="tab-goma-servicios" style="display:none;">
+        <div class="search-bar" style="justify-content:flex-end;">
+          <button class="btn btn-primary" id="btn-nuevo-servicio-goma">+ Servicio</button>
+        </div>
+        <div class="card" style="padding:0;overflow:hidden;overflow-x:auto;">
+          <table class="tbl"><thead><tr><th>Servicio</th><th>Precio</th><th></th></tr></thead>
+          <tbody id="tbody-servicios-goma"></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- REPUESTOS -->
+    <div class="page" id="page-repuestos">
+      <div class="tab-bar">
+        <div class="tab-bar-left">
+          <button class="tab-btn active" data-rtab="rep-inventario">Inventario</button>
+          <button class="tab-btn" data-rtab="rep-pendientes">Tomado por taller <span class="badge" id="badge-rep-pendientes">0</span></button>
+        </div>
+      </div>
+      <div id="tab-rep-inventario">
+        <div class="search-bar">
+          <input class="search-input" id="buscar-repuestos" placeholder="Buscar producto o categoria...">
+          <button class="btn btn-primary" id="btn-nuevo-repuesto">+ Producto</button>
+        </div>
+        <div class="card" style="padding:0;overflow:hidden;overflow-x:auto;">
+          <table class="tbl"><thead><tr>
+            <th>Producto</th><th>Categoria</th><th>Unidad</th><th>Stock</th><th>Precio venta</th><th>Min.</th><th></th>
+          </tr></thead><tbody id="tbody-repuestos"></tbody></table>
+        </div>
+      </div>
+      <div id="tab-rep-pendientes" style="display:none;">
+        <div class="card" style="padding:0;overflow:hidden;overflow-x:auto;">
+          <table class="tbl"><thead><tr>
+            <th>Producto</th><th>Cant.</th><th>Fecha</th><th>Vehiculo</th><th>Tomo</th><th>Monto</th><th>Estado</th><th></th>
+          </tr></thead><tbody id="tbody-pendientes-rep"></tbody></table>
+        </div>
+        <div class="total-bar">
+          <span class="total-bar-label">Total pendiente de cobro</span>
+          <span class="total-bar-value" style="color:var(--red);" id="total-pendiente-rep">RD$0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TALLER -->
+    <div class="page" id="page-taller">
+      <div class="search-bar">
+        <input class="search-input" id="buscar-taller" placeholder="Buscar por producto, vehiculo o mecanico...">
+        <button class="btn btn-primary" id="btn-nueva-toma">+ Registrar toma</button>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden;overflow-x:auto;">
+        <table class="tbl"><thead><tr>
+          <th>Producto</th><th>Cant.</th><th>Fecha</th><th>Vehiculo</th><th>Tomo</th><th>Monto</th><th>Estado</th><th></th>
+        </tr></thead><tbody id="tbody-taller"></tbody></table>
+      </div>
+    </div>
+
+    <!-- GRUA -->
+    <div class="page" id="page-grua">
+      <div class="search-bar">
+        <input class="search-input" id="buscar-grua" placeholder="Buscar por vehiculo o cliente...">
+        <button class="btn btn-primary" id="btn-nuevo-grua">+ Registrar servicio</button>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden;overflow-x:auto;">
+        <table class="tbl"><thead><tr>
+          <th>Fecha</th><th>Vehiculo / Cliente</th><th>Destino</th><th>Combustible</th><th>Cobro</th><th>Estado</th><th></th>
+        </tr></thead><tbody id="tbody-grua"></tbody></table>
+      </div>
+    </div>
+
+    <!-- CLIENTES -->
+    <div class="page" id="page-clientes">
+      <div class="search-bar">
+        <input class="search-input" id="buscar-clientes" placeholder="Buscar cliente...">
+        <button class="btn btn-primary" id="btn-nuevo-cliente">+ Cliente</button>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden;overflow-x:auto;">
+        <table class="tbl"><thead><tr>
+          <th>Nombre</th><th>Telefono</th><th>Notas / Vehiculo</th><th></th>
+        </tr></thead><tbody id="tbody-clientes"></tbody></table>
+      </div>
+    </div>
+
+    <!-- REPORTES -->
+    <div class="page" id="page-reportes">
+      <div class="tab-bar">
+        <div class="tab-bar-left">
+          <button class="tab-btn active" data-repotab="repo-diario">Acumulado</button>
+          <button class="tab-btn" data-repotab="repo-semanal">Semanal (liquidacion)</button>
+        </div>
+      </div>
+      <div id="tab-repo-diario">
+        <div class="metrics" id="metrics-reportes"></div>
+        <div class="grid2">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Ventas por area</div></div>
+            <div id="reporte-areas"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Resumen general</div></div>
+            <div id="reporte-mes"></div>
+          </div>
+        </div>
+      </div>
+      <div id="tab-repo-semanal" style="display:none;">
+        <div class="card" style="margin-bottom:14px;">
+          <div class="card-header">
+            <div class="card-title">Semana de liquidacion (lunes a sabado)</div>
+            <div class="week-nav">
+              <button class="btn btn-sm" id="btn-semana-prev">&lsaquo; Anterior</button>
+              <span id="semana-label" style="font-size:12px;color:var(--text2);font-weight:600;white-space:nowrap;"></span>
+              <button class="btn btn-sm" id="btn-semana-next">Siguiente &rsaquo;</button>
+            </div>
+          </div>
+          <div id="config-comisiones" style="margin-bottom:14px;"></div>
+          <div class="metrics" id="metrics-semanal"></div>
+        </div>
+        <div class="grid2">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Liquidacion de la semana</div></div>
+            <div id="semanal-detalle"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Ventas por dia</div></div>
+            <div id="semanal-dias"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+</div><!-- /app -->
+
+<div class="toast" id="toast"></div>
+
+<!-- ======================================================= -->
+<!--                        MODALES                          -->
+<!-- ======================================================= -->
+
+<!-- Modal: Caja (carrito con descuento de inventario) -->
+<div class="modal-overlay" id="modal-caja">
+  <div class="modal modal-wide">
+    <div class="modal-header">
+      <div class="modal-title">Registrar cobro</div>
+      <button class="modal-close" id="close-modal-caja">&#x2715;</button>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Cliente (opcional)</label>
+        <input class="form-input" id="caja-cliente" placeholder="Nombre del cliente">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Area</label>
+        <select class="form-select" id="caja-area">
+          <option value="gomeria">Gomeria</option>
+          <option value="repuestos">Repuestos</option>
+          <option value="taller">Taller (mano de obra)</option>
+          <option value="grua">Grua</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Articulos / servicios cobrados</label>
+      <div class="cart-header-row">
+        <span>Tipo</span><span>Producto</span><span>Cant.</span><span>Precio</span><span>Subtotal</span><span></span>
+      </div>
+      <div id="caja-items-list"></div>
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm" id="btn-add-item">+ Articulo de inventario</button>
+        <button type="button" class="btn btn-sm" id="btn-add-manual">+ Monto manual</button>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Monto total (RD$)</label>
+        <input class="form-input" id="caja-total-monto" type="number" min="0" placeholder="0" readonly>
+        <div class="form-hint">Se calcula automaticamente de los articulos.</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Forma de pago</label>
+        <select class="form-select" id="caja-pago">
+          <option value="efectivo">Efectivo</option>
+          <option value="transferencia">Transferencia</option>
+          <option value="mixto">Mixto (efectivo + transferencia)</option>
+        </select>
+      </div>
+    </div>
+    <div id="mixto-fields" style="display:none;">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Efectivo (RD$)</label>
+          <input class="form-input" id="caja-efectivo" type="number" min="0" placeholder="0">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Transferencia (RD$)</label>
+          <input class="form-input" id="caja-transferencia" type="number" min="0" placeholder="0">
+        </div>
+      </div>
+      <div class="form-hint" id="mixto-check" style="margin-bottom:10px;"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" id="cancel-modal-caja">Cancelar</button>
+      <button class="btn btn-primary" id="btn-guardar-caja">Registrar cobro</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Cobrar pendiente (taller o grua) -->
+<div class="modal-overlay" id="modal-cobrar">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Confirmar cobro</div>
+      <button class="modal-close" id="close-modal-cobrar">&#x2715;</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Concepto</label>
+      <input class="form-input" id="cobrar-concepto" readonly>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Monto (RD$)</label>
+        <input class="form-input" id="cobrar-monto" type="number" min="0">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Forma de pago</label>
+        <select class="form-select" id="cobrar-pago">
+          <option value="efectivo">Efectivo</option>
+          <option value="transferencia">Transferencia</option>
+          <option value="mixto">Mixto</option>
+        </select>
+      </div>
+    </div>
+    <div id="cobrar-mixto-fields" style="display:none;">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Efectivo (RD$)</label>
+          <input class="form-input" id="cobrar-efectivo" type="number" min="0" placeholder="0">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Transferencia (RD$)</label>
+          <input class="form-input" id="cobrar-transferencia" type="number" min="0" placeholder="0">
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" id="cancel-modal-cobrar">Cancelar</button>
+      <button class="btn btn-primary" id="btn-confirmar-cobro">Confirmar cobro</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Goma -->
+<div class="modal-overlay" id="modal-goma">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-goma-title">Agregar goma</div>
+      <button class="modal-close" id="close-modal-goma">&#x2715;</button>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Medida</label>
+        <input class="form-input" id="goma-medida" placeholder="Ej: 195/65R15">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Marca</label>
+        <input class="form-input" id="goma-marca" placeholder="Ej: Kumho">
+      </div>
+    </div>
+    <div class="form-row-3">
+      <div class="form-group">
+        <label class="form-label">Stock</label>
+        <input class="form-input" id="goma-stock" type="number" min="0" placeholder="0">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Precio venta (RD$)</label>
+        <input class="form-input" id="goma-precio" type="number" min="0" placeholder="0">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Stock minimo</label>
+        <input class="form-input" id="goma-min" type="number" min="0" placeholder="2">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Notas</label>
+      <input class="form-input" id="goma-notas" placeholder="Estado, proveedor...">
+    </div>
+    <div class="modal-footer">
+      <button class="btn" id="cancel-modal-goma">Cancelar</button>
+      <button class="btn btn-primary" id="btn-guardar-goma">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Aro -->
+<div class="modal-overlay" id="modal-aro">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-aro-title">Agregar aro</div>
+      <button class="modal-close" id="close-modal-aro">&#x2715;</button>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Medida / Descripcion</label>
+        <input class="form-input" id="aro-medida" placeholder='Ej: 15" 4x100'>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Origen</label>
+        <select class="form-select" id="aro-origen">
+          <option value="propio">Propio (comprado para reventa)</option>
+          <option value="cliente">Recibido de cliente (parte de pago)</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Cantidad</label>
+        <input class="form-input" id="aro-cantidad" type="number" min="1" value="4">
+        <div class="form-hint">Normalmente 4 (un juego)</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Precio de venta (RD$)</label>
+        <input class="form-input" id="aro-precio" type="number" min="0" placeholder="0">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Notas (estado, color, marca...)</label>
+      <input class="form-input" id="aro-notas" placeholder="Buen estado, aluminio plateado...">
+    </div>
+    <div class="modal-footer">
+      <button class="btn" id="cancel-modal-aro">Cancelar</button>
+      <button class="btn btn-primary" id="btn-guardar-aro">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Servicio gomeria -->
+<div class="modal-overlay" id="modal-servicio-goma">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-sg-title">Agregar servicio</div>
+      <button class="modal-close" id="close-modal-servicio-goma">&#x2715;</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Tipo de servicio</label>
+      <select class="form-select" id="sg-tipo">
+        <option value="parche">Parche (pinchadura interna)</option>
+        <option value="tarugo">Tarugo (pinchadura externa)</option>
+        <option value="montaje">Montaje de goma</option>
+        <option value="balanceo">Balanceo</option>
+        <option value="otro">Otro...</option>
+      </select>
+    </div>
+    <div class="form-group" id="sg-otro-group" style="display:none;">
+      <label class="form-label">Nombre del servicio</label>
+      <input class="form-input" id="sg-otro-nombre" placeholder="Describir servicio">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Precio (RD$)</label>
+      <input class="form-input" id="sg-precio" type="number" min="0" placeholder="0">
+    </div>
+    <div class="modal-footer">
+      <button class="btn" id="cancel-modal-servicio-goma">Cancelar</button>
+      <button class="btn btn-primary" id="btn-guardar-servicio-goma">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Repuesto -->
+<div class="modal-overlay" id="modal-repuesto">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-rep-title">Agregar producto</div>
+      <button class="modal-close" id="close-modal-repuesto">&#x2715;</button>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Nombre del producto</label>
+        <input class="form-input" id="rep-nombre" placeholder="Ej: Aceite Castrol 10W-40">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Categoria</label>
+        <select class="form-select" id="rep-categoria">
+          <option value="aceite">Aceite</option>
+          <option value="refrigerante">Refrigerante</option>
+          <option value="frenos">Liquido de frenos</option>
+          <option value="filtro">Filtro</option>
+          <option value="pieza">Pieza / Accesorio</option>
+          <option value="otro">Otro</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row-3">
+      <div class="form-group">
+        <label class="form-label">Unidad de venta</label>
+        <select class="form-select" id="rep-unidad">
+          <option value="cuarto">Cuarto</option>
+          <option value="galon">Galon (= 4 cuartos)</option>
+          <option value="litro">Litro</option>
+          <option value="unidad">Unidad</option>
+          <option value="par">Par</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Stock actual</label>
+        <input class="form-input" id="rep-stock" type="number" min="0" placeholder="0">
+        <div class="form-hint" id="rep-stock-hint"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Stock minimo</label>
+        <input class="form-input" id="rep-min" type="number" min="0" placeholder="4">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Precio de venta (RD$)</label>
+        <input class="form-input" id="rep-precio" type="number" min="0" placeholder="0">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Costo (RD$, opcional)</label>
+        <input class="form-input" id="rep-costo" type="number" min="0" placeholder="0">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Notas (marca, especificaciones...)</label>
+      <input class="form-input" id="rep-notas" placeholder="Ej: para motores diesel...">
+    </div>
+    <div class="modal-footer">
+      <button class="btn" id="cancel-modal-repuesto">Cancelar</button>
+      <button class="btn btn-primary" id="btn-guardar-repuesto">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Toma de repuesto por taller -->
+<div class="modal-overlay" id="modal-pendiente-taller">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Registrar toma de repuesto</div>
+      <button class="modal-close" id="close-modal-pendiente-taller">&#x2715;</button>
+    </div>
+    <div style="background:var(--amber-lt);border:1px solid rgba(243,156,18,0.3);border-radius:var(--radius);padding:10px 12px;margin-bottom:16px;font-size:12px;color:var(--amber);">
+      Esto registra un producto tomado del inventario que aun no se ha cobrado. El stock se descuenta de inmediato.
+    </div>
+    <div class="form-group">
+      <label class="form-label">Producto tomado</label>
+      <select class="form-select" id="pt-producto">
+        <option value="">Seleccionar producto...</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Cantidad</label>
+        <input class="form-input" id="pt-cantidad" type="number" min="1" value="1">
+        <div class="form-hint" id="pt-stock-hint"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Monto a cobrar (RD$)</label>
+        <input class="form-input" id="pt-monto" type="number" min="0" placeholder="0">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Vehiculo del cliente</label>
+        <input class="form-input" id="pt-vehiculo" placeholder="Ej: Toyota Corolla 2018">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Quien lo tomo</label>
+        <input class="form-input" id="pt-quien" placeholder="Nombre del mecanico">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Notas / Trabajo</label>
+      <input class="form-input" id="pt-notas" placeholder="Ej: Cambio de aceite + filtro">
+    </div>
+    <div class="modal-footer">
+      <button class="btn" id="cancel-modal-pendiente-taller">Cancelar</button>
+      <button class="btn btn-primary" id="btn-guardar-pendiente-taller">Registrar toma</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Grua -->
+<div class="modal-overlay" id="modal-grua">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Registrar servicio de grua</div>
+      <button class="modal-close" id="close-modal-grua">&#x2715;</button>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Vehiculo a transportar</label>
+        <input class="form-input" id="grua-vehiculo" placeholder="Ej: Honda Civic 2015">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Cliente</label>
+        <input class="form-input" id="grua-cliente" placeholder="Nombre del cliente">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Destino</label>
+        <input class="form-input" id="grua-destino" placeholder="Ej: Taller, San Pedro...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Costo combustible (RD$)</label>
+        <input class="form-input" id="grua-combustible" type="number" min="0" placeholder="0">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Cobro al cliente (RD$)</label>
+        <input class="form-input" id="grua-cobro" type="number" min="0" placeholder="0">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Forma de pago</label>
+        <select class="form-select" id="grua-pago">
+          <option value="efectivo">Efectivo</option>
+          <option value="transferencia">Transferencia</option>
+          <option value="pendiente">Pendiente de cobro</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Notas</label>
+      <input class="form-input" id="grua-notas" placeholder="Observaciones...">
+    </div>
+    <div class="modal-footer">
+      <button class="btn" id="cancel-modal-grua">Cancelar</button>
+      <button class="btn btn-primary" id="btn-guardar-grua">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Cliente -->
+<div class="modal-overlay" id="modal-cliente">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Agregar cliente</div>
+      <button class="modal-close" id="close-modal-cliente">&#x2715;</button>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Nombre</label>
+        <input class="form-input" id="cli-nombre" placeholder="Nombre completo">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Telefono</label>
+        <input class="form-input" id="cli-telefono" placeholder="809-000-0000">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Notas (vehiculo habitual, observaciones...)</label>
+      <input class="form-input" id="cli-notas" placeholder="Toyota Corolla azul, cliente frecuente...">
+    </div>
+    <div class="modal-footer">
+      <button class="btn" id="cancel-modal-cliente">Cancelar</button>
+      <button class="btn btn-primary" id="btn-guardar-cliente">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
